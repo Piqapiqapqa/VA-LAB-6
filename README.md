@@ -108,7 +108,7 @@ nmap -n -F 192.168.56.104
 | 139 | netbios-ssn | 513 | login |
 | 445 | microsoft-ds | 514 | shell |
 
-![Nmap fast scan](images/ch02-nmap-fast-scan.png)
+![Nmap fast scan](ch02-nmap-fast-scan.png)
 
 The -sn scan above also shows the target MAC 08:00:27:F2:07:A6, which confirms the scan reached the Metasploitable VM directly.
 
@@ -137,7 +137,7 @@ ping -c 4 192.168.56.104
 
 **Result:** 4 packets sent, 4 received, 0% loss, **TTL = 64**, average round-trip 3.198 ms.
 
-![Ping showing TTL=64](images/ch05-ping-ttl-and-dns-crash.png)
+![Ping showing TTL=64](ch05.png)
 
 **Interpretation:** By the lab's TTL table, 64 indicates **Linux/Unix**, which matches Metasploitable 2 (Ubuntu-based). TTL is only a hint, because the value can be changed and decreases by one at each router hop. A TTL of exactly 64 shows the target is on the same network segment with no hops in between.
 
@@ -164,7 +164,7 @@ Then, at the SMTP session: VRFY root, EXPN admin, QUIT.
 - EXPN admin returned 502 5.5.2 Error: command not recognized, so EXPN is not supported.
 - QUIT returned 221 2.0.0 Bye.
 
-![SMTP VRFY and EXPN session](images/ch07-smtp-vrfy-expn.png)
+![SMTP VRFY and EXPN session](ch07.png)
 
 **Interpretation / security risk:**
 
@@ -194,7 +194,7 @@ nc -n 192.168.56.104 21
 
 **Result:** The server replied immediately with 220 (vsFTPd 2.3.4), with no login needed. The service is vsFTPd, version **2.3.4**.
 
-![FTP banner](images/ch09-ftp-banner.png)
+![FTP banner](ch09.png)
 
 **Interpretation / security risk:**
 
@@ -228,7 +228,7 @@ ftp> bye
 - pwd returned /, the root of the anonymous FTP area (the user's view, not the system root).
 - Upload access was not tested.
 
-![Anonymous FTP session](images/ch10-anonymous-ftp.png)
+![Anonymous FTP session](ch10.png)
 
 **Interpretation / security risk:**
 
@@ -266,7 +266,10 @@ nmap -n --script smb-enum-users -p445 192.168.56.104
   - System time: 2026-12-17T13:10:07-05:00
 - smb-enum-users returned no users against this older Samba build.
 
-![SMB NSE results](images/ch11-smb-nse-results.png)
+  
+![challenge11](ch11_1.png)
+
+![SMB NSE results](ch11smbnseesults.png)
 
 **Interpretation / security risk:**
 
@@ -302,7 +305,7 @@ showmount -e 192.168.56.104
 
 The root filesystem / is exported to all hosts (*), with no IP or subnet restriction. NFS (2049) and rpcbind (111) were already seen as open in Challenges 2 and 16.
 
-![showmount output](images/ch13-showmount.png)
+![showmount output](ch13showmount.png)
 
 **Interpretation / security risk:**
 
@@ -363,11 +366,11 @@ nmap -sV -n 192.168.56.104
 
 First attempt (without -n), which crashed with the Nmap resolver assertion:
 
-![nmap -sV crash without -n](images/ch16-nmap-sV-dns-crash.png)
+![nmap -sV crash without -n](ch16nmapsVdnscrash.png)
 
 Successful run with -n:
 
-![nmap -sV -n results](images/ch16-nmap-sV-results.png)
+![nmap -sV -n results](ch16nmapsVresults.png)
 
 **Interpretation / security risk:** Most of these services are old builds with publicly known vulnerabilities:
 
@@ -413,7 +416,7 @@ sudo nmap -O -n 192.168.56.104
 - Nmap captured a TCP/IP fingerprint but reported **"No exact OS matches for host"**.
 - The version scan (Challenge 16) shows Unix/Linux (cpe:/o:linux:linux_kernel), and the services (vsFTPd 2.3.4, OpenSSH 4.7p1 Debian 8ubuntu1, Apache 2.2.8 (Ubuntu), Samba 3.x, MySQL 5.0.51a-3ubuntu5) are consistent with an old Ubuntu/Debian-based Linux system which matches Metasploitable 2.
 
-![nmap -O output](images/ch17-nmap-O.png)
+![nmap -O output](ch17nmapO.png)
 
 **Interpretation / security risk:**
 
@@ -434,9 +437,9 @@ sudo nmap -O -n 192.168.56.104
 1. **Network mode:** The first scans were run with Kali on VirtualBox NAT (10.0.2.15), which relayed traffic through the host and gave misleading results (TTL=255, "filtered" ports, no MAC address). Adding a Host-only adapter to Kali (192.168.56.102) gave direct access: TTL=64, closed ports reported as closed, and the target MAC visible.
 2. **Nmap resolver crash:** Without -n, Nmap 7.991 aborted with `massdns.cc: Assertion new_reqs.empty() failed on -sn, -F, -sV and the SMB scripts (screenshots in Challenges 5, 11 and 16). Adding -n (no DNS resolution) fixed this without changing the scan results.
 
-![Early scans crashing without -n](images/ch05-ping-ttl-and-dns-crash.png)
+![Early scans crashing without -n](ch05.png)
 
-![SMB scripts crashing without -n](images/ch11-smb-nse-dns-crash.png)
+![SMB scripts crashing without -n](ch11_1.png)
 
 ## Overall Conclusion
 
