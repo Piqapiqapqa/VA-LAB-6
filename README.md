@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36550062/README.md)# IKB21403 Vulnerability Analysis: Chapter 5 Enumeration Lab Report
+# IKB21403 Vulnerability Analysis: Chapter 5 Enumeration Lab Report
 
 |                |                                   |
 | -------------- | --------------------------------- |
@@ -66,7 +66,7 @@ nbtstat -A 192.168.56.104
 
 The MAC address field shows 00-00-00-00-00-00. The Samba name service does not return the adapter MAC in its reply. The real MAC, from Nmap, is 08:00:27:F2:07:A6 (Oracle VirtualBox virtual NIC).
 
-![nbtstat output](images/ch01-nbtstat.png)
+  ![nbtstat output](ch01-nbtstat.png)
 
 **Interpretation / security risk:**
 
