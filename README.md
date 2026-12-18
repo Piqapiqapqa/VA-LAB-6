@@ -21,7 +21,7 @@
 - **Tools:** Nmap 7.991, netcat, ftp client, showmount (nfs-common), Windows nbtstat.
 - **Method:** each challenge lists the objective, the command, the result, the risk and a mitigation, with a screenshot.
 
-![Kali network configuration](images/setup-ip-a.png)
+![Kali network configuration](ethokalii.png)
 
 ## 2. Summary of Results
 
